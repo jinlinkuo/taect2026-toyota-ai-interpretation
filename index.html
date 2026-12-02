@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>當 AI 進入文化導覽現場｜TAECT 2026 豐田村中日雙語導覽個案</title>
+<meta name="description" content="以花蓮豐田村中日雙語文史導覽為探索性個案，探討生成式 AI 的文化中介功能、人機協作與失效修正。TAECT 2026 研討會論文網頁版。">
+<meta name="author" content="郭俊麟">
+<meta property="og:title" content="當 AI 進入文化導覽現場：豐田村中日雙語導覽個案">
+<meta property="og:description" content="生成式 AI、人機協作與失效修正——TAECT 2026 研討會論文網頁版">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --paper:#fbfaf6; --ink:#1c1b19; --ink2:#3b3833; --muted:#6d685e; --line:#d8d1c3; --line2:#e8e2d6;
+  --red:#a5332a; --red-bg:#f6e6e2; --indigo:#24466b; --indigo-bg:#e3eaf2; --ochre:#a8731b; --ochre-bg:#f4ead6;
+  --sage:#5f7558; --gray:#8b857a;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --w:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.85;-webkit-font-smoothing:antialiased}
+a{color:var(--indigo);text-underline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.narrow{max-width:760px}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.35;margin:0}
+h2{font-size:clamp(1.55rem,2.6vw,2.15rem);font-weight:700;margin:.35em 0 .6em}
+h3{font-size:1.22rem;font-weight:700;margin:1.6em 0 .5em}
+p{margin:.7em 0}
+.kicker{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.kicker b{color:var(--red);font-weight:500}
+.mono{font-family:var(--mono)}
+small,.small{font-size:.86rem;color:var(--muted)}
+
+/* header */
+header.hero{border-bottom:1px solid var(--line);padding:64px 0 40px;background:linear-gradient(180deg,#efeadf 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:900;letter-spacing:.02em;margin:.25em 0 .2em}
+.hero .sub{font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.35rem);color:var(--ink2);font-weight:500}
+.hero .en{font-size:.95rem;color:var(--muted);margin-top:.6em;font-style:italic;max-width:860px;line-height:1.6}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.meta div{font-size:.9rem;color:var(--ink2);line-height:1.6}
+.meta span{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.notice{margin-top:26px;font-size:.86rem;color:var(--muted);border-left:3px solid var(--ochre);padding:6px 14px;background:rgba(255,255,255,.45);line-height:1.7}
+
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{flex:none;font-size:.86rem;color:var(--ink2);text-decoration:none;padding:5px 11px;border-radius:999px;white-space:nowrap}
+nav.toc a:hover,nav.toc a.on{background:var(--ink);color:#fff}
+
+section{padding:68px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--paper)}
+
+/* cards & grids */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:20px 22px}
+section.alt .card{background:#fff}
+.card h4{font-size:1.06rem;margin-bottom:.35em}
+.card p{font-size:.94rem;margin:.4em 0;color:var(--ink2);line-height:1.75}
+.tag{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;padding:1px 8px;border-radius:3px;border:1px solid currentColor;line-height:1.7}
+.tag.red{color:var(--red)} .tag.ind{color:var(--indigo)} .tag.och{color:var(--ochre)} .tag.gr{color:var(--gray)}
+
+.stat .num{font-family:var(--serif);font-size:2.5rem;font-weight:900;line-height:1.1}
+.stat .num small{font-size:.9rem;font-family:var(--mono);color:var(--muted);font-weight:400}
+.stat .lab{font-size:.86rem;color:var(--muted);line-height:1.55}
+.stat p{font-size:.88rem}
+
+.bound{border:1px dashed var(--red);background:var(--red-bg);border-radius:4px;padding:12px 16px;font-size:.9rem;line-height:1.7;color:#5a2620}
+.bound b{color:var(--red)}
+.bound::before{content:"證據界線";display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--red);margin-bottom:2px}
+.evid{border:1px solid var(--indigo);background:var(--indigo-bg);border-radius:4px;padding:12px 16px;font-size:.9rem;line-height:1.7;color:#1d3350}
+.evid::before{content:"已有紀錄";display:block;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;color:var(--indigo);margin-bottom:2px}
+
+/* RQ */
+.rq{counter-reset:rq;list-style:none;padding:0;margin:20px 0 0}
+.rq li{position:relative;padding:16px 18px 16px 64px;border-top:1px solid var(--line);line-height:1.75}
+.rq li:last-child{border-bottom:1px solid var(--line)}
+.rq li::before{counter-increment:rq;content:"RQ" counter(rq);position:absolute;left:0;top:17px;font-family:var(--mono);font-size:.85rem;color:var(--red);font-weight:500}
+.rq a{font-size:.85rem;white-space:nowrap}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.55}
+.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+.tbl thead th{white-space:nowrap;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;color:var(--muted);font-weight:500;border-bottom:1px solid var(--ink)}
+.tbl td.n{font-family:var(--mono);text-align:right;white-space:nowrap}
+.tbl th.n{text-align:right}
+.tbl tfoot td{font-weight:700;border-top:1px solid var(--ink)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cap{font-family:var(--serif);font-weight:700;font-size:1rem;margin:0 0 8px}
+.note{font-size:.82rem;color:var(--muted);line-height:1.65;margin-top:8px}
+tr.sel td{background:#efe8d8}
+#ipaTbl{min-width:520px}
+.tbl.wide{min-width:680px}
+#ipaTbl td:first-child{min-width:8.5em}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#f3eee3}
+
+/* buttons */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+.seg button{font:inherit;font-size:.84rem;padding:5px 12px;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* figures */
+figure{margin:0}
+.fig{background:#fff;border:1px solid var(--line);border-radius:4px;padding:18px 18px 14px}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.zoombadge{font-family:var(--mono);font-size:.72rem}
+
+.ipa-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.ipa-layout{grid-template-columns:1fr}}
+.detail{border-left:3px solid var(--ink);padding:4px 0 4px 16px;min-height:150px}
+.detail h4{font-size:1.15rem;margin:.2em 0 .3em}
+.detail .vals{font-family:var(--mono);font-size:.88rem;color:var(--ink2)}
+.detail p{font-size:.9rem;color:var(--ink2);margin:.45em 0;line-height:1.7}
+
+/* steps */
+.steps{display:grid;grid-template-columns:110px 1fr 1fr;border-top:1px solid var(--ink)}
+.steps > div{padding:14px 14px;border-bottom:1px solid var(--line2);font-size:.92rem;line-height:1.7}
+.steps .h{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--ink)}
+.steps .st{font-family:var(--serif);font-weight:700}
+.steps .st small{display:block;font-family:var(--mono);font-weight:400;font-size:.7rem;color:var(--red)}
+@media (max-width:700px){
+  .steps{grid-template-columns:1fr}
+  .steps .h{display:none}
+  .steps .st{border-bottom:none;padding-bottom:0;background:var(--line2)}
+  .steps .d1::before{content:"D1 記錄";display:block;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+  .steps .rd::before{content:"可支持的解讀";display:block;font-family:var(--mono);font-size:.7rem;color:var(--red)}
+}
+
+/* cycle */
+.cyc-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:900px){.cyc-layout{grid-template-columns:1fr}}
+.cyc-node{cursor:pointer}
+.cyc-node:focus{outline:none}
+.cyc-node:focus-visible rect.box{stroke:var(--indigo);stroke-width:2.5}
+
+/* venn */
+.gaps{counter-reset:gp}
+.gaps .card{position:relative;padding-left:58px}
+.gaps .card::before{counter-increment:gp;content:"0" counter(gp);position:absolute;left:20px;top:18px;font-family:var(--mono);color:var(--red);font-size:.9rem}
+
+/* triage */
+.triage{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.triage > div{padding:18px 20px;border-right:1px solid var(--line)}
+.triage > div:last-child{border-right:none}
+.triage .lvl{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+.triage h4{font-size:1.05rem;margin:.2em 0 .4em}
+.triage .arrow{font-family:var(--serif);font-weight:700;color:var(--indigo);font-size:.95rem;margin-top:.5em}
+@media (max-width:760px){.triage{grid-template-columns:1fr}.triage > div{border-right:none;border-bottom:1px solid var(--line)}}
+
+/* lang tabs */
+.abs{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 26px}
+.abs [lang="ja"]{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",var(--serif);line-height:1.95}
+.abs [lang="en"]{font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+.abs .kw{font-size:.86rem;color:var(--muted);margin-top:1em}
+
+.refs{padding-left:1.2em;font-size:.9rem;line-height:1.7}
+.refs li{margin:.5em 0;padding-left:.3em}
+.refs a{word-break:break-all}
+
+footer{padding:40px 0 60px;font-size:.84rem;color:var(--muted);line-height:1.8}
+.cite{font-family:var(--serif);background:#fff;border:1px solid var(--line);padding:14px 18px;border-radius:4px;color:var(--ink2);font-size:.92rem}
+
+.pull{font-family:var(--serif);font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.65;border-left:4px solid var(--red);padding:4px 0 4px 20px;margin:26px 0;color:var(--ink)}
+
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:0 18px}
+  section{padding:48px 0}
+  header.hero{padding:40px 0 30px}
+  .card{padding:16px}
+}
+@media print{nav.toc{display:none}section{break-inside:avoid-page}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><b>TAECT 2026</b> · 研討會論文網頁版 · 探索性個案研究</div>
+    <h1>當 AI 進入文化導覽現場</h1>
+    <div class="sub">跨語言文史學習中的生成式 AI、人機協作與失效修正——以豐田村中日雙語導覽為例</div>
+    <div class="en">When AI Enters the Heritage Tour: Generative AI, Human–AI Collaboration, and Failure Repair in Cross-Lingual Heritage Learning — A Chinese–Japanese Field Study in Toyota Village</div>
+    <div class="meta">
+      <div><span>作者</span>郭俊麟<br>國立東華大學臺灣文化學系</div>
+      <div><span>場域・時間</span>花蓮縣壽豐鄉豐田村<br>2026 年 8 月 20 日，約一個半小時</div>
+      <div><span>口譯配置</span>地方文史工作者中文解說 → 手機 ChatGPT 語音功能轉為日語 → 無線導覽設備；研究者現場監測與改述</div>
+      <div><span>資料</span>問卷 28 份（主要 IPA：日語母語程度者 n＝16）；研究者事後紀錄 D1–D3；開放式回答</div>
+    </div>
+    <div class="notice">本頁依作者 TAECT 2026 論文原稿整理，所有數值與原稿表 1–表 6 一致。研究結果屬<strong>參與者的感知評價</strong>，不等同客觀口譯準確度或學習成效；引用請以正式出版版本為準。</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="章節導覽">
+  <div class="wrap">
+    <a href="#abstract">摘要</a>
+    <a href="#rq">研究問題</a>
+    <a href="#position">研究定位</a>
+    <a href="#method">方法與界線</a>
+    <a href="#groups">分組評價</a>
+    <a href="#ipa">IPA 分析</a>
+    <a href="#komainu">狛犬事件</a>
+    <a href="#answers">整合回答</a>
+    <a href="#monitor">雙重監測</a>
+    <a href="#cycle">五階段循環</a>
+    <a href="#practice">實務建議</a>
+    <a href="#limits">限制</a>
+    <a href="#refs">文獻與 AI 揭露</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ ABSTRACT ============ -->
+<section id="abstract">
+  <div class="wrap">
+    <div class="kicker">00 // Abstract · 摘要</div>
+    <h2>一句話版本：AI 幫日語聽眾跨過語言門檻，守住文史意義的仍是現場懂文史的人</h2>
+    <div class="seg" role="group" aria-label="摘要語言">
+      <button type="button" data-abs="zh" aria-pressed="true">中文</button>
+      <button type="button" data-abs="ja" aria-pressed="false">日本語</button>
+      <button type="button" data-abs="en" aria-pressed="false">English</button>
+    </div>
+    <div class="abs">
+      <div data-abs-panel="zh" lang="zh-Hant">
+        <p>本研究以花蓮豐田村中日雙語文史導覽為探索性個案，探討生成式 AI 的文化中介功能與人機協作模式。研究蒐集 28 份問卷，以 16 位日語母語程度者進行十項重要性—表現分析，結合開放式回答、研究者心得與事後雙語稿。結果顯示，文化概念、文史脈絡及理解效果獲較高評價，內容傳達、專業詞彙與日語自然度則待改善。狛犬案例呈現人工辨識誤譯、改述與修正的過程。本文提出「準備—口譯—監測—修正—再利用」循環，連結現場協作與事後知識累積，建議建立經查核的雙語術語庫，搭配人工監測與設備備援，使 AI 成為跨語言文化學習中介。研究限於單一場域的感知評價，循環架構及學習成效仍待後續驗證。</p>
+        <p class="kw">關鍵詞：生成式人工智慧、文史導覽、跨語言學習、人機協作、重要性—表現分析</p>
+      </div>
+      <div data-abs-panel="ja" lang="ja" hidden>
+        <p>本研究は、花蓮県豊田村で実施した中国語・日本語二言語による歴史文化ガイドを探索的事例として、生成AIの文化的媒介機能と人間とAIの協働のあり方を検討する。質問紙28票を回収し、日本語を母語レベルとする16名を対象に10項目の重要度―パフォーマンス分析（IPA）を行い、自由記述、研究者の振り返り記録、事後に整理した二言語原稿とあわせて分析した。その結果、文化的概念、歴史的文脈、理解効果は相対的に高く評価された一方、内容の伝達、専門用語、日本語の自然さには改善の余地が見られた。狛犬の事例は、人が誤訳に気づき、言い換えによって修正する過程を示している。本稿は「準備―通訳―監視―修正―再利用」のサイクルを提案し、現場での協働と事後の知識蓄積を結びつける。検証済みの二言語用語集の整備、人による監視、機材のバックアップを組み合わせることで、AIを言語を越えた文化学習の媒介として位置づけることを提言する。本研究は単一の現場における知覚評価に限られ、サイクル全体および学習効果の検証は今後の課題である。</p>
+        <p class="kw">キーワード：生成AI、歴史文化ガイド、言語を越えた学習、人間とAIの協働、重要度―パフォーマンス分析</p>
+        <p class="note">※ 日本語要旨は AI による翻訳草稿であり、人による校閲を経ていません（本研究が提起する「人による監視・修正」の対象そのものです）。</p>
+      </div>
+      <div data-abs-panel="en" lang="en" hidden>
+        <p>This exploratory study examines perceived usefulness and human–AI collaboration in Chinese–Japanese heritage interpretation in Toyota Village, Hualien. Twenty-eight questionnaires were collected; Importance–Performance Analysis focused on 16 participants reporting native-level Japanese proficiency, alongside reflective accounts and post-tour materials. Cultural concepts, historical context, and comprehension received favorable ratings, while content conveyance, terminology, and Japanese naturalness required improvement. A komainu episode illustrates human monitoring and corrective reformulation; overheating highlights operational reliability. The study positions AI as a cross-lingual cultural learning mediator and proposes a Prepare–Interpret–Monitor–Repair–Reuse cycle linking field collaboration with knowledge accumulation. Recommendations emphasize terminology preparation, human monitoring, and equipment backup. Findings concern perceived usefulness, not objective learning gains or validation of the complete cycle.</p>
+        <p class="kw">Keywords: generative artificial intelligence, heritage interpretation, cross-lingual learning, human–AI collaboration, Importance–Performance Analysis</p>
+      </div>
+    </div>
+
+    <h3>四個數字讀懂結果（日語母語程度組）</h3>
+    <div class="grid g4">
+      <div class="card stat">
+        <div class="lab">理解效果、降低障礙（P9、P10）</div>
+        <div class="num">4.88<small> / 5</small></div>
+        <p>十題感知表現中並列最高（n＝16）。</p>
+      </div>
+      <div class="card stat">
+        <div class="lab">整體滿意度</div>
+        <div class="num">4.79<small> / 5</small></div>
+        <p>有效作答 n＝14；再次使用意願 4.71。</p>
+      </div>
+      <div class="card stat">
+        <div class="lab">「有人員協助校正與備援」條件下的 AI 適用性</div>
+        <div class="num">4.71<small> / 5</small></div>
+        <p>題目預設人機協作，並非詢問完全自動化（n＝14）。</p>
+      </div>
+      <div class="card stat">
+        <div class="lab">日語自然度 I－P 落差</div>
+        <div class="num" style="color:var(--red)">0.38</div>
+        <p>十題中正向落差最大；表現 4.31 亦為十題最低。</p>
+      </div>
+    </div>
+    <p class="note">以上皆為參與者自陳的感知評價，不是翻譯準確度或學習前後測的客觀量測；評價亦可能包含人工修正、導覽者內容與設備安排的共同影響（原稿 §5.2）。</p>
+  </div>
+</section>
+
+<!-- ============ RQ ============ -->
+<section id="rq" class="alt">
+  <div class="wrap narrow">
+    <div class="kicker">01 // Research Questions · 研究問題</div>
+    <h2>不問「AI 能否取代口譯」，而問它在導覽現場扮演什麼角色</h2>
+    <p>本研究將豐田村文史導覽視為場域化的非正式文化學習環境。導覽內容涵蓋日本統治時期官營移民村、神社與寺廟變遷、宗教信仰、殖民治理、地方口述記憶、文化資產及戰後政治記憶，屬高度依賴文化與歷史情境的內容。</p>
+    <ol class="rq">
+      <li>參與者認為哪些口譯與文化中介功能最為重要？他們如何評價 AI 的實際表現？<br><a href="#ipa">→ IPA 分析</a>・<a href="#answers">整合回答</a></li>
+      <li>不同日語理解能力的參與者，在 AI 實際表現、整體滿意度與未來使用意願上有何差異？<br><a href="#groups">→ 分組評價</a>・<a href="#answers">整合回答</a></li>
+      <li>生成式 AI 出現哪些語言、文化與系統層次的失效？人工介入如何透過監測與修正恢復跨語言理解？<br><a href="#komainu">→ 狛犬事件</a>・<a href="#answers">整合回答</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ POSITION ============ -->
+<section id="position">
+  <div class="wrap">
+    <div class="kicker">02 // Positioning · 研究定位</div>
+    <h2>位於四個研究領域的交會處</h2>
+    <div class="grid g2" style="align-items:center">
+      <figure class="fig" aria-label="四領域交會示意圖">
+        <svg viewBox="0 0 420 330" role="img" aria-labelledby="vennT">
+          <title id="vennT">LLM 翻譯、文化遺產詮釋、非正式學習、人機協作四領域交會</title>
+          <g font-family="Noto Sans TC, sans-serif" font-size="13">
+            <circle cx="160" cy="125" r="92" fill="#24466b" fill-opacity=".10" stroke="#24466b"/>
+            <circle cx="260" cy="125" r="92" fill="#a8731b" fill-opacity=".10" stroke="#a8731b"/>
+            <circle cx="160" cy="205" r="92" fill="#5f7558" fill-opacity=".10" stroke="#5f7558"/>
+            <circle cx="260" cy="205" r="92" fill="#a5332a" fill-opacity=".10" stroke="#a5332a"/>
+            <text x="110" y="75" text-anchor="middle" fill="#24466b" font-weight="700">LLM 翻譯</text>
+            <text x="310" y="75" text-anchor="middle" fill="#a8731b" font-weight="700">文化遺產詮釋</text>
+            <text x="110" y="268" text-anchor="middle" fill="#5f7558" font-weight="700">非正式學習</text>
+            <text x="310" y="268" text-anchor="middle" fill="#a5332a" font-weight="700">人機協作</text>
+            <rect x="150" y="146" width="120" height="38" rx="3" fill="#1c1b19"/>
+            <text x="210" y="170" text-anchor="middle" fill="#fff" font-weight="700" font-size="13.5">本研究</text>
+          </g>
+        </svg>
+        <p class="note" style="text-align:center">研究對象不是孤立的翻譯模型，而是 AI 嵌入真實導覽流程後形成的社會技術系統。</p>
+      </figure>
+      <div class="gaps grid">
+        <div class="card"><h4>文字基準 ≠ 戶外口譯</h4><p>LLM 翻譯研究多以預先準備的文字或資料集評估（Jiao et al., 2023; Yan et al., 2024）；真實現場同時有語音辨識、環境噪音、停頓、口語修正與設備條件，不能直接由文字翻譯結果推論。</p></div>
+        <div class="card"><h4>預製多語 ≠ 即時生成</h4><p>多語文化遺產研究多處理事前編寫、翻譯、錄製的語音導覽或文字（Quétel-Brunner &amp; Griffin, 2014; Liao &amp; Bartie, 2022），與 AI 依現場口語即時產出的機制不同。</p></div>
+        <div class="card"><h4>人類監督 ≠ 知識邊界的保存</h4><p>AI 素養與人類參與迴路研究強調監督（Long &amp; Magerko, 2020），但較少處理史實、口述記憶、傳說與政治立場等知識邊界在即時翻譯中如何被保存。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method" class="alt">
+  <div class="wrap">
+    <div class="kicker">03 // Design &amp; Boundaries · 研究設計與分析界線</div>
+    <h2>先講清楚：這份問卷能說明什麼、不能說明什麼</h2>
+
+    <div class="grid g2">
+      <div>
+        <p class="cap">表 1　參與者身分類別與日語能力分布</p>
+        <div class="tblwrap">
+        <table class="tbl">
+          <thead><tr><th>身分類別</th><th class="n">母語程度</th><th class="n">高級</th><th class="n">中級</th><th class="n">初級</th><th class="n">合計</th></tr></thead>
+          <tbody>
+            <tr><td>台灣教師</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">3</td></tr>
+            <tr><td>日本教師</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">3</td></tr>
+            <tr><td>日本學生</td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">10</td></tr>
+            <tr><td>台灣學生</td><td class="n">0</td><td class="n">1</td><td class="n">5</td><td class="n">6</td><td class="n">12</td></tr>
+          </tbody>
+          <tfoot><tr><td>合計</td><td class="n">16</td><td class="n">1</td><td class="n">5</td><td class="n">6</td><td class="n">28</td></tr></tfoot>
+        </table>
+        </div>
+        <p class="note">「母語程度組」依自陳語言能力界定，而非國籍或母語身分。身分類別與日語能力高度重疊，組間比較僅屬描述性與探索性分析。</p>
+      </div>
+      <div>
+        <h4 style="font-family:var(--serif);margin-bottom:.4em">問卷結構</h4>
+        <p style="font-size:.94rem">作者自編中日雙語問卷。<strong>重要性（I）</strong>詢問理想導覽條件（1 非常不重要～5 非常重要）；<strong>表現（P）</strong>詢問對本次經驗的同意程度（1 非常不同意～5 非常同意）。兩部分各 10 題依編號配對，另有雙語理解者加答、整體評價與開放題。</p>
+        <div class="bound">第 1 題的 I 問「<b>正確</b>傳達」，P 問「<b>清楚</b>傳達」，兩者題意不對等，故其差距是相關期待與體驗的比較，<b>不能視為客觀準確度差距</b>。</div>
+        <p class="small" style="margin-top:12px">內部一致性：重要性 Cronbach's α＝.91（26 份完整作答）、表現 α＝.97（27 份）。僅提供內部一致性資訊，不能取代內容與建構效度驗證。</p>
+      </div>
+    </div>
+
+    <h3>表 2　文化中介概念與問卷題項對照</h3>
+    <div class="tblwrap">
+    <table class="tbl">
+      <thead><tr><th style="width:18%">分析面向</th><th style="width:30%">題號與題項</th><th>測量內容及界線</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag ind">語言轉換支持</span></td><td>1 正確傳達／內容傳達<br>2 專業詞彙<br>3 日語自然</td><td>I1 期待正確、P1 評清楚；I2／P2 評專業詞彙；I3／P3 評自然易懂。屬感知品質。</td></tr>
+        <tr><td><span class="tag red">文化中介功能</span></td><td>4 文化概念<br>5 文史脈絡／深度<br>6 語氣情感</td><td>I4／P4：文化、信仰、習俗；I5／P5：歷史背景與地方意涵；I6／P6：情感、幽默及強調。</td></tr>
+        <tr><td><span class="tag och">現場運作條件</span></td><td>7 即時流暢<br>8 語音辨識</td><td>I7／P7 評回應與節奏；I8／P8 評語音辨識。不是技術延遲或辨識率的直接量測。</td></tr>
+        <tr><td><span class="tag gr">感知理解與效用</span></td><td>9 理解效果<br>10 降低障礙／整體效用</td><td>I9／P9 評景點解說及意義的理解；I10／P10 評語言障礙降低。不是學習前後測。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">本文將「文化中介功能」界定為：在跨語言導覽中，使聽眾理解文化概念、歷史背景與地方意義，並傳達敘事語氣的功能。上表是修訂時依原問卷建立的<strong>解釋性對照</strong>，題項可有交疊，未經因素分析驗證，也不代表題項曾經專家審查或效度驗證。</p>
+
+    <h3>質性資料來源</h3>
+    <div class="grid g4">
+      <div class="card"><span class="tag ind">D1</span><h4 style="margin-top:.4em">應用心得</h4><p>《豐田村 AI 導入口譯應用心得》，研究者事後反思。</p></div>
+      <div class="card"><span class="tag ind">D2</span><h4 style="margin-top:.4em">雙語完整文稿</h4><p>《豐田村歷史導覽 中日雙語完整文稿》，事後整理文本（九段）。</p></div>
+      <div class="card"><span class="tag ind">D3</span><h4 style="margin-top:.4em">口譯實務原則</h4><p>《口譯人員實務原則》，經驗整理。</p></div>
+      <div class="card"><span class="tag gr">OE</span><h4 style="margin-top:.4em">開放式回答</h4><p>問卷開放題，補充操作與體驗問題。</p></div>
+    </div>
+    <p class="note">D1 至 D3 並非彼此獨立的觀察來源；事後文稿不作為未經編修的現場逐字紀錄，問卷亦不作為特定事件的時序證據。核心使用者能判斷日語是否自然、易懂，卻不一定能同時核對中文原文，因此其高評價主要支持<strong>目標語輸出的可理解性與效用</strong>，而非證明每一句翻譯皆忠實無誤。</p>
+  </div>
+</section>
+
+<!-- ============ GROUPS ============ -->
+<section id="groups">
+  <div class="wrap">
+    <div class="kicker">04 // Finding 1 · RQ2 · 表 3</div>
+    <h2>評價隨日語能力遞減，但這不能讀成「語言能力的效果」</h2>
+    <div class="grid g2" style="grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start" id="groupsGrid">
+      <figure class="fig">
+        <div class="seg" role="group" aria-label="分組方式">
+          <button type="button" data-grp="lang" aria-pressed="true">依日語能力（表 3）</button>
+          <button type="button" data-grp="role" aria-pressed="false">依身分類別（§4.4）</button>
+        </div>
+        <svg id="grpSvg" viewBox="0 0 520 330" role="img" aria-label="分組評價點圖"></svg>
+        <div class="legend" id="grpLegend"></div>
+        <p class="note" id="grpNote"></p>
+      </figure>
+      <div>
+        <p>母語程度組（n＝16）重要性總平均 4.67、實際表現 4.63，差距僅 0.04；中高級組（n＝6）表現平均 3.73，初級組（n＝6）為 3.42。整體滿意、再次使用與 AI 適用性三項亦呈相同梯度。</p>
+        <div class="bound">語言能力與參與角色重疊：母語程度組全數為台日教師與日本學生，初、中級者全為台灣學生。後者母語為中文，本來就能直接聽懂中文解說，對日語口譯的資訊需求與目標聽眾不同。因此組間差異<b>不宜解釋為語言能力的獨立效果</b>。</div>
+        <p class="pull">這個分佈反而引出跨語言 AI 研究的前置問題：<br>誰有資格判斷哪一種品質？</p>
+        <p style="font-size:.94rem">目標語母語者適合判斷自然度與可理解性；真正的雙語專業者才較適合判斷忠實度與語意偏移（原稿 §4.6）。</p>
+      </div>
+    </div>
+    <div class="tblwrap" style="margin-top:22px">
+      <p class="cap">表 3　不同日語能力參與者之 AI 口譯評價</p>
+      <table class="tbl wide">
+        <thead><tr><th>日語能力</th><th class="n">N</th><th class="n">重要性</th><th class="n">表現</th><th class="n">I－P</th><th class="n">滿意</th><th class="n">再使用</th><th class="n">AI 適用</th><th class="n">後三題有效 n</th></tr></thead>
+        <tbody>
+          <tr><td>母語程度</td><td class="n">16</td><td class="n">4.67</td><td class="n">4.63</td><td class="n">0.04</td><td class="n">4.79</td><td class="n">4.71</td><td class="n">4.71</td><td class="n">14</td></tr>
+          <tr><td>中高級</td><td class="n">6</td><td class="n">4.33</td><td class="n">3.73</td><td class="n">0.60</td><td class="n">3.83</td><td class="n">3.50</td><td class="n">4.00</td><td class="n">6</td></tr>
+          <tr><td>初級</td><td class="n">6</td><td class="n">3.73</td><td class="n">3.42</td><td class="n">0.31</td><td class="n">3.00</td><td class="n">2.60</td><td class="n">2.80</td><td class="n">5</td></tr>
+        </tbody>
+      </table>
+      <p class="note">N 為分組人數。總平均沿用各組所有有效題目分數的平均；描述統計逐題排除缺答、不補值。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPA ============ -->
+<section id="ipa" class="alt">
+  <div class="wrap">
+    <div class="kicker">05 // Finding 2 · RQ1 · 表 4・圖 1</div>
+    <h2>文化概念與理解效果居優勢；內容傳達、專業詞彙與日語自然度待改善</h2>
+    <p class="narrow">IPA 依 Martilla 與 James（1977）概念，以橫軸表現、縱軸重要性呈現相對改善順序。切點取十題平均的等權平均，以未四捨五入數值判定：<span class="mono">重要性 4.66875、表現 4.63125</span>。結果不代表合格標準或統計顯著差異，也不推論母群體需求。</p>
+
+    <div class="ipa-layout" style="margin-top:20px">
+      <figure class="fig">
+        <div class="seg" role="group" aria-label="篩選分析面向" id="ipaFilter">
+          <button type="button" data-f="all" aria-pressed="true">全部 10 題</button>
+          <button type="button" data-f="lang" aria-pressed="false">語言轉換 1–3</button>
+          <button type="button" data-f="cult" aria-pressed="false">文化中介 4–6</button>
+          <button type="button" data-f="ops" aria-pressed="false">現場運作 7–8</button>
+          <button type="button" data-f="eff" aria-pressed="false">理解與效用 9–10</button>
+        </div>
+        <div class="seg" role="group" aria-label="座標尺度" style="margin-top:-6px">
+          <button type="button" data-scale="zoom" aria-pressed="true">局部放大 4.2–5.0</button>
+          <button type="button" data-scale="full" aria-pressed="false">全尺度 1–5</button>
+        </div>
+        <svg id="ipaSvg" viewBox="0 0 460 430" role="img" aria-label="圖 1 日語母語程度組 IPA 象限分佈圖"></svg>
+        <div class="legend">
+          <span><i style="background:var(--red)"></i>優先改善</span>
+          <span><i style="background:var(--indigo)"></i>保持優勢</span>
+          <span><i style="background:var(--gray)"></i>低優先</span>
+          <span><i style="background:var(--ochre)"></i>相對高表現</span>
+          <span><i style="background:none;border:1.5px dashed var(--ink)"></i>距切點 &lt; 0.01 的邊界項目</span>
+          <span class="mono">虛線：I 切點 4.66875／P 切點 4.63125</span>
+        </div>
+        <p class="note" id="scaleNote"></p>
+      </figure>
+
+      <div>
+        <div class="detail" id="ipaDetail" aria-live="polite"></div>
+        <div class="tblwrap" style="margin-top:14px">
+          <p class="cap">表 4　日語母語程度組十題 IPA 結果</p>
+          <table class="tbl" id="ipaTbl">
+            <thead><tr><th>題項</th><th class="n">I n</th><th class="n">I</th><th class="n">P n</th><th class="n">P</th><th class="n">I－P</th><th>象限</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p class="note">組內 N＝16。† 表現距切點 −0.00625；‡ 重要性距切點約 −0.00208。象限按未四捨五入數值判定；平均與差距各自四捨五入。點選表格列或圖中編號可查看題意與判讀。</p>
+        </div>
+      </div>
+    </div>
+    <div class="bound" style="margin-top:18px">小樣本且分數集中於高分端時，象限對微小差異十分敏感。題 1 的表現距切點僅 −0.00625，題 8、題 10 的重要性距切點僅約 −0.00208——邊界項目不據此認定為「低重要」或「過度投入」，近切點者不宜作強分類。切換到「全尺度 1–5」可看出十題實際上全數擠在右上角的狹窄區間。</div>
+  </div>
+</section>
+
+<!-- ============ KOMAINU ============ -->
+<section id="komainu">
+  <div class="wrap">
+    <div class="kicker">06 // Finding 3 · RQ3 · 表 5</div>
+    <h2>狛犬事件：一次專名失誤，以及人如何把語意拉回來</h2>
+    <p class="narrow">D1 記錄了「狛犬」被辨識成「破拳」、繼而被譯成「壞掉的東西」，以及研究者改述後獲得修正的經驗。下表依 D1 重建事件順序，並把「紀錄寫了什麼」與「這筆紀錄能支持什麼解讀」分開呈現。</p>
+
+    <div class="steps" style="margin-top:22px" role="table" aria-label="表 5 狛犬案例的互動歷程與證據界線">
+      <div class="h" role="columnheader">階段</div><div class="h" role="columnheader">D1 記錄的互動</div><div class="h" role="columnheader">可支持的解讀</div>
+      <div class="st"><small>STEP 1</small>口譯</div>
+      <div class="d1">導覽者介紹廟前的「狛犬」；AI 辨識為「破拳」，譯意被描述為「壞掉的東西」。</div>
+      <div class="rd">研究者記錄的專名與語意偏離；未列原日文逐字輸出。</div>
+      <div class="st"><small>STEP 2</small>監測</div>
+      <div class="d1">研究者察覺異常並介入。</div>
+      <div class="rd">顯示人工辨識出不合情境的輸出；無反應時間紀錄。</div>
+      <div class="st"><small>STEP 3</small>修正</div>
+      <div class="d1">研究者不再重複專名，改述「這是一種長得像狗的神獸」。</div>
+      <div class="rd">以概念描述補充輸入，提供 AI 重建語意的線索。</div>
+      <div class="st"><small>STEP 4</small>後續</div>
+      <div class="d1">D1 記為 AI 重新理解並修正翻譯。</div>
+      <div class="rd">屬介入者的事後確認；未提供修正後原句及聽眾理解測試。</div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="bound">「壞掉的東西」是研究者的中文轉述，並非原日文輸出。本文未直接比對該段原始音訊與系統逐字紀錄，錯誤鏈屬研究者事後判讀，<b>不能確證系統內部機制或修正成功率</b>；D2 中正確的「狛犬」譯文也不能反推為當時修正後的原句。</div>
+      <div class="card" style="background:#fff">
+        <h4>這個事件的關鍵不是提示詞</h4>
+        <p>解決問題的，是現場人員知道原來的文化概念、察覺 AI 已偏離該概念，並知道如何改用描述重新輸入（原稿 §5.4）。AI 素養與語言能力、文史學科素養並非彼此替代。</p>
+      </div>
+    </div>
+
+    <h3>另一類失效：操作可靠性</h3>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag ind">D1 研究者紀錄</span>
+        <h4 style="margin-top:.5em">手機過熱與輸出語言跳回中文</h4>
+        <p>持續使用約半小時後，手機過熱、卡頓，輸出一度轉為中文；團隊暫停約十分鐘並降溫。</p>
+      </div>
+      <div class="card">
+        <span class="tag gr">開放式回答</span>
+        <h4 style="margin-top:.5em">參與者提到的操作問題</h4>
+        <p>手機過熱、導覽中斷、AI 忘記原本的任務設定，以及有時話未說完便被系統切斷。這些描述未逐一對應事件時間。</p>
+      </div>
+    </div>
+    <p class="note">上述紀錄支持把<strong>語言可靠性</strong>與<strong>操作可靠性</strong>分開討論，但不能單憑觀察判定過熱為所有異常的唯一原因。使用者感受到的口譯品質，實際上是模型、語音介面、硬體與導覽流程共同作用的結果。</p>
+
+    <h3>開放式意見的兩面</h3>
+    <div class="grid g3">
+      <div class="card"><span class="tag ind">正面</span><p>即時翻譯、讓大家聽得懂；以日語輸出補足自己對中文理解的不確定性；節省人力。與理解效果、降低障礙兩題的高分相呼應。</p></div>
+      <div class="card"><span class="tag red">待改善</span><p>設備穩定性、流暢度、收音、語言自然度，以及 AI 任務狀態的維持。</p></div>
+      <div class="card"><span class="tag och">下一層課題</span><p>AI 較難完整呈現幽默、情感，以及人的表情與肢體語言。基本理解被滿足後，如何保存導覽者的個人風格將成為下一個問題。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ANSWERS ============ -->
+<section id="answers" class="alt">
+  <div class="wrap narrow">
+    <div class="kicker">07 // Integrated Answers · 原稿 §4.6</div>
+    <h2>三個研究問題的整合回答</h2>
+    <ol class="rq">
+      <li><strong>功能重要性與表現。</strong>參與者普遍重視內容正確、專業詞彙、文化概念、文史脈絡與理解效果。核心使用者 IPA 顯示文化概念、文史脈絡與理解效果相對表現較高；內容正確、專業詞彙與日語自然仍有改善空間。使用者期待的不只是把語句轉成日文，也包括維持地方歷史敘事的主要意義。</li>
+      <li><strong>群體差異。</strong>不同日語能力群體評價差異明顯，但與身分角色高度重疊，不能簡化為語言能力的效果。此結果凸顯「誰有資格判斷哪一種品質」是跨語言 AI 評估的前置問題。</li>
+      <li><strong>失效與修正。</strong>狛犬事件提供專名與語意偏離的修正案例，設備紀錄則呈現卡頓與任務狀態失效。文化敘事立場被簡化屬需監測的風險，但尚無足夠事件資料確認其發生頻率；本研究亦未量測各種介入的獨立效果。</li>
+    </ol>
+    <p class="pull">AI 文史口譯的有效性不是單一技術指標，而是目標語可理解性、文化意義保存、場域操作穩定性與人工監督能力共同構成的<strong>社會技術系統表現</strong>。</p>
+    <p>這也說明整體效用高與局部語言缺陷可以同時存在：同一批核心使用者給出高滿意度，卻仍把日語自然度、專業詞彙與內容精確性列為相對需改善的項目。他們衡量的是 AI 是否完成主要溝通任務，而非「正確／錯誤」的二元判斷。此結果支持本次人機協作導覽具有感知效用，但尚不能建立普遍的功能門檻，也不能宣稱達到專業人工口譯水準。</p>
+  </div>
+</section>
+
+<!-- ============ MONITOR ============ -->
+<section id="monitor">
+  <div class="wrap">
+    <div class="kicker">08 // Discussion · 原稿 §5.3–5.4</div>
+    <h2>文史口譯的監測有兩層：語言監測與知識監測</h2>
+    <div class="grid g2">
+      <div class="card">
+        <span class="tag ind">Linguistic monitoring</span>
+        <h4 style="margin-top:.5em">語言監測</h4>
+        <p>確認語音、詞彙、語意與目標語輸出是否合理。狛犬事件屬此層：專名被誤聽，語意隨之偏離。</p>
+      </div>
+      <div class="card">
+        <span class="tag red">Epistemic monitoring</span>
+        <h4 style="margin-top:.5em">知識監測</h4>
+        <p>確認 AI 是否適當保存史實、地方記憶、傳說、立場與不確定性之間的界線；涉及殖民歷史或爭議敘事時，也要保留原敘述的立場、語意強度與不確定程度。</p>
+      </div>
+    </div>
+    <p class="narrow" style="margin-top:18px">兩層區分是本文在討論中提出的分析概念，並非問卷直接測量的構念。它凸顯地方文史工作者在人機協作中的角色轉移：當 AI 承擔相當比例的即時語言轉換後，人類專業者的價值逐漸轉向判斷 AI 的輸出是否仍符合原本欲傳達的歷史與文化。</p>
+    <p class="narrow">延伸 Long 與 Magerko（2020）的 AI 素養定義，AI 輔助口譯需要的能力是「監測與修正能力」：辨識輸出異常、判斷錯誤類型、重新組織輸入資訊，並確認修正後是否恢復原有意義。換言之，要知道何時不該直接相信 AI 目前的回答，以及如何讓它回到正確的理解路徑。</p>
+  </div>
+</section>
+
+<!-- ============ CYCLE ============ -->
+<section id="cycle" class="alt">
+  <div class="wrap">
+    <div class="kicker">09 // Proposed Cycle · 圖 2・表 6</div>
+    <h2>準備—口譯—監測—修正—再利用：一個仍待驗證的建議循環</h2>
+    <p class="narrow">五階段架構是依本個案提出的建議流程。每個階段都同時有「已記錄的活動」與「尚待實施或驗證的部分」，因此圖中每個節點都以雙色呈現；從「再利用」回到「準備」的跨場次回饋則尚未發生。</p>
+    <div class="cyc-layout" style="margin-top:18px">
+      <figure class="fig">
+        <svg id="cycSvg" viewBox="0 0 440 420" role="img" aria-label="圖 2 生成式 AI 輔助文史導覽的人機協作循環圖"></svg>
+        <div class="legend">
+          <span><i style="background:var(--indigo);border-radius:2px"></i>已有紀錄（D1–D3、問卷）</span>
+          <span><i style="background:repeating-linear-gradient(45deg,var(--red) 0 2px,#fff 2px 4px);border-radius:2px;border:1px solid var(--red)"></i>待實施／待驗證</span>
+          <span>虛線箭頭：跨場次回饋（未驗證）</span>
+        </div>
+      </figure>
+      <div>
+        <div id="cycDetail" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <h3>「準備」階段的具體起點：術語庫欄位示範</h3>
+    <p class="narrow" style="font-size:.94rem">原稿建議建立經人工查核的雙語術語庫。下表以論文中唯一完整記錄的狛犬為例，示範術語庫可以包含哪些欄位；其餘詞條需由 D2、D3 整理並經人工查核後填入。</p>
+    <div class="tblwrap">
+      <table class="tbl wide" style="background:#fff">
+        <thead><tr><th>中文專名</th><th>日文</th><th>類別</th><th>現場風險（來源）</th><th>改述策略（來源）</th><th>查核狀態</th></tr></thead>
+        <tbody>
+          <tr><td>狛犬</td><td lang="ja">狛犬（こまいぬ）</td><td>宗教文化物件</td><td>語音辨識為「破拳」，譯意偏離（D1）</td><td>「一種長得像狗的神獸」（D1）</td><td><span class="tag och">示範・待人工查核</span></td></tr>
+          <tr><td colspan="6" class="small">建議同時記錄：高頻人物、年代、宗教與政治語彙；並標註其屬史實、地方口述、傳說或敏感歷史敘事（原稿 §6.3）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRACTICE ============ -->
+<section id="practice">
+  <div class="wrap">
+    <div class="kicker">10 // Practice · 原稿 §6.3</div>
+    <h2>不以完全自動化為目標，而以「事前知識＋即時 AI＋人工監測＋事後累積」為工作模式</h2>
+    <h3>錯誤發生時，先判斷層次再處置</h3>
+    <div class="triage">
+      <div>
+        <div class="lvl">LEVEL 1</div>
+        <h4>語音辨識問題</h4>
+        <p class="small">例：專名被誤聽（狛犬 → 破拳）。</p>
+        <div class="arrow">→ 換詞或改述</div>
+      </div>
+      <div>
+        <div class="lvl">LEVEL 2</div>
+        <h4>知識問題</h4>
+        <p class="small">例：史實、傳說與立場的界線被抹平或簡化。</p>
+        <div class="arrow">→ 直接補充正確背景</div>
+      </div>
+      <div>
+        <div class="lvl">LEVEL 3</div>
+        <h4>設備問題</h4>
+        <p class="small">例：過熱、卡頓、任務設定遺失。</p>
+        <div class="arrow">→ 切換備援或暫停 AI</div>
+      </div>
+    </div>
+    <p class="note">修正的重點不是一律由人工完整重譯，而是先判斷錯誤層次。</p>
+
+    <h3>導入建議</h3>
+    <div class="grid g4">
+      <div class="card"><span class="tag ind">導覽前</span><h4 style="margin-top:.5em">整理文化負載詞</h4><p>整理高頻專名、人物、年代、宗教與文化負載詞，並區分史實、地方傳說及敏感歷史敘事。</p></div>
+      <div class="card"><span class="tag ind">導覽中</span><h4 style="margin-top:.5em">保留監測人員</h4><p>由具語言或文史能力者優先監測專名、數字、年代、政治語彙及文化概念。</p></div>
+      <div class="card"><span class="tag ind">導覽中</span><h4 style="margin-top:.5em">準備備援</h4><p>準備設備、網路與電力備援；長時間連續使用前考慮散熱與更換裝置。</p></div>
+      <div class="card"><span class="tag ind">導覽後</span><h4 style="margin-top:.5em">查核後再入庫</h4><p>保存的雙語資料須經人工查核，再納入術語庫、教材或地方知識庫，避免錯誤累積。</p></div>
+    </div>
+    <p class="narrow" style="margin-top:20px">此模式同時具有 AI 素養教育的意義：學生與實務工作者要學的不只是操作 AI 或撰寫提示詞，而是比較原意與 AI 輸出、辨識文化負載詞與敘事立場的偏移，並在必要時完成有效修正。對資源有限的小型地方文化場域而言，AI 的價值不在於讓人退出文化詮釋，而在於讓有限的語言與文史專業資源，與 AI 的即時生成能力互補。</p>
+  </div>
+</section>
+
+<!-- ============ LIMITS ============ -->
+<section id="limits" class="alt">
+  <div class="wrap">
+    <div class="kicker">11 // Limitations &amp; Next Steps · 原稿 §6.2</div>
+    <h2>研究限制與後續研究</h2>
+    <div class="grid g2">
+      <div>
+        <h3 style="margin-top:0">限制</h3>
+        <table class="tbl">
+          <tbody>
+            <tr><td style="width:30%"><strong>樣本與場域</strong></td><td>單一場域、單次活動；問卷 28 份，主要 IPA 僅 16 人，部分重要性題僅 15 人作答。</td></tr>
+            <tr><td><strong>分組混淆</strong></td><td>語言能力與身分類別重疊。</td></tr>
+            <tr><td><strong>分類穩定性</strong></td><td>分數集中於高分端，部分落點近切線。</td></tr>
+            <tr><td><strong>測量效度</strong></td><td>問卷自編；內部一致性不能取代內容與建構效度驗證；題項概念對照為事後整理。</td></tr>
+            <tr><td><strong>案例證據</strong></td><td>仰賴研究者事後紀錄，未直接比對完整音訊、修正前後原句或獨立觀察者判讀，可能有回憶與選擇偏差。</td></tr>
+            <tr><td><strong>研究設計</strong></td><td>未設人工口譯對照組、學習前後測，亦未完成五階段的跨場次循環驗證。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-top:0">後續研究</h3>
+        <div class="grid">
+          <div class="card"><h4>三方對照</h4><p>由中日雙語專業者對現場語料逐句編碼，建立「使用者感知—專業評分—實際理解」的對照。</p></div>
+          <div class="card"><h4>條件比較</h4><p>比較人工口譯、AI 口譯、AI＋人工監測三種條件的理解效果、錯誤率、時間成本與文化資訊保留程度。</p></div>
+          <div class="card"><h4>可轉移性</h4><p>在不同文化場域與語言組合中重複研究，檢驗五階段架構的可轉移性。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REFS ============ -->
+<section id="refs">
+  <div class="wrap narrow">
+    <div class="kicker">12 // AI Disclosure &amp; References</div>
+    <h2>人工智慧使用說明</h2>
+    <p><strong>論文：</strong>本研究使用 OpenAI ChatGPT 5.6 作為研究現場之中日即時口譯工具，並於論文撰寫階段輔助文獻整理、資料表格整理、文字潤飾與格式調整。問卷題項、研究問題、統計分析策略、資料判讀、文獻採用、歷史文化內容查核與最終論述均由作者決定、確認並負責。所有 AI 生成內容均經作者重新檢視，生成式 AI 未被列為作者，亦未取代作者之學術判斷。</p>
+    <p><strong>本網頁：</strong>網頁由 Claude（Anthropic）依作者提供之論文原稿重新編排、改寫為網頁文字並繪製互動圖表；先前另有以 Gemini 製作的版本。日文摘要為 AI 翻譯草稿，尚未經人工校訂。內容如有出入，以作者確認之論文原稿為準。</p>
+
+    <h2 style="margin-top:1.4em">參考文獻</h2>
+    <ol class="refs">
+      <li>Falk, J. H., &amp; Storksdieck, M. (2005). Using the contextual model of learning to understand visitor learning from a science center exhibition. <em>Science Education, 89</em>(5), 744–778. <a href="https://doi.org/10.1002/sce.20078">https://doi.org/10.1002/sce.20078</a></li>
+      <li>Jiao, W., Wang, W., Huang, J.-t., Wang, X., Shi, S., &amp; Tu, Z. (2023). Is ChatGPT a good translator? Yes with GPT-4 as the engine. <em>arXiv</em>. <a href="https://arxiv.org/abs/2301.08745">https://arxiv.org/abs/2301.08745</a></li>
+      <li>Liao, M.-H., &amp; Bartie, P. (2022). Translating heritage: A study of visitors’ experiences mediated through multilingual audio guides in Edinburgh Castle. <em>Journal of Heritage Tourism, 17</em>(3), 283–295. <a href="https://doi.org/10.1080/1743873X.2021.1976786">https://doi.org/10.1080/1743873X.2021.1976786</a></li>
+      <li>Long, D., &amp; Magerko, B. (2020). What is AI literacy? Competencies and design considerations. <em>Proceedings of the 2020 CHI Conference on Human Factors in Computing Systems</em>, 1–16. <a href="https://doi.org/10.1145/3313831.3376727">https://doi.org/10.1145/3313831.3376727</a></li>
+      <li>Martilla, J. A., &amp; James, J. C. (1977). Importance-performance analysis. <em>Journal of Marketing, 41</em>(1), 77–79. <a href="https://doi.org/10.1177/002224297704100112">https://doi.org/10.1177/002224297704100112</a></li>
+      <li>Moreno-Melgarejo, A., García-Valenzuela, L. J., Hilliard, I., &amp; Pinto-Tortosa, A. J. (2020). Exploring relations between heritage interpretation, visitors learning experience and tourist satisfaction. <em>Czech Journal of Tourism, 8</em>(2), 103–118. <a href="https://doi.org/10.2478/cjot-2019-0007">https://doi.org/10.2478/cjot-2019-0007</a></li>
+      <li>Quétel-Brunner, B., &amp; Griffin, K. A. (2014). Heritage interpretation and foreign language provision at Irish visitor attractions. <em>Journal of Heritage Tourism, 9</em>(2), 95–113. <a href="https://doi.org/10.1080/1743873X.2013.857675">https://doi.org/10.1080/1743873X.2013.857675</a></li>
+      <li>Yan, J., Yan, P., Chen, Y., Li, J., Zhu, X., &amp; Zhang, Y. (2024). Benchmarking GPT-4 against human translators: A comprehensive evaluation across languages, domains, and expertise levels. <em>arXiv</em>. <a href="https://arxiv.org/abs/2411.13775">https://arxiv.org/abs/2411.13775</a></li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap narrow">
+    <p class="kicker">建議引用格式</p>
+    <div class="cite">郭俊麟（2026）。當 AI 進入文化導覽現場：跨語言文史學習中的生成式 AI、人機協作與失效修正——以豐田村中日雙語導覽為例。<em>2026 年台灣教育傳播暨科技學會國際學術研討會（TAECT 2026）</em>。</div>
+    <p style="margin-top:18px">聯絡：<a href="mailto:jinlin@gms.ndhu.edu.tw">jinlin@gms.ndhu.edu.tw</a>　·　國立東華大學臺灣文化學系</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const C={red:"#a5332a",indigo:"#24466b",ochre:"#a8731b",gray:"#8b857a",sage:"#5f7558",ink:"#1c1b19",muted:"#6d685e",line:"#d8d1c3",grid:"#ece6da"};
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,attrs){const t=el("text",Object.assign({x:x,y:y,"font-family":"Noto Sans TC, sans-serif","font-size":12,fill:C.ink},attrs||{}),parent);t.textContent=s;return t;}
+function pressGroup(btns,active){btns.forEach(b=>b.setAttribute("aria-pressed",b===active?"true":"false"));}
+
+/* ---------- abstract tabs ---------- */
+const absBtns=[...document.querySelectorAll("[data-abs]")];
+absBtns.forEach(b=>b.addEventListener("click",()=>{pressGroup(absBtns,b);document.querySelectorAll("[data-abs-panel]").forEach(p=>p.hidden=p.dataset.absPanel!==b.dataset.abs);}));
+
+/* ---------- nav highlight ---------- */
+const navLinks=[...document.querySelectorAll("nav.toc a")];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute("href")));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);navLinks.forEach((a,j)=>a.classList.toggle("on",i===j));const a=navLinks[i];if(a&&a.scrollIntoView){const nav=a.parentElement;nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:"smooth"});}}});},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>s&&io.observe(s));
+
+/* ---------- groups dot plot ---------- */
+const LANG={groups:[{k:"母語程度（N=16）",c:C.indigo,s:"circle"},{k:"中高級（N=6）",c:C.ochre,s:"square"},{k:"初級（N=6）",c:C.sage,s:"diamond"}],
+  rows:[{k:"重要性總平均",v:[4.67,4.33,3.73]},{k:"表現總平均",v:[4.63,3.73,3.42]},{k:"整體滿意",v:[4.79,3.83,3.00]},{k:"再次使用意願",v:[4.71,3.50,2.60]},{k:"人工備援下 AI 適用",v:[4.71,4.00,2.80]}],
+  note:"整體滿意、再使用、AI 適用三題之有效人數：母語程度組 14、中高級組 6、初級組 5。橫軸為完整 1–5 量尺。"};
+const ROLE={groups:[{k:"三項整體評價平均",c:C.ink,s:"circle"}],
+  rows:[{k:"台灣教師（N=3）",v:[4.89]},{k:"日本教師（N=3）",v:[4.67]},{k:"日本學生（N=10）",v:[4.71]},{k:"台灣學生（N=12）",v:[3.33]}],
+  note:"三項整體評價＝整體滿意、再次使用、人工備援下 AI 適用的平均（原稿 §4.4）。台灣學生母語為中文，對日語口譯的需求與其他三組不同。"};
+function marker(g,shape,x,y,r,fill){
+  if(shape==="square")return el("rect",{x:x-r,y:y-r,width:2*r,height:2*r,fill:fill},g);
+  if(shape==="diamond")return el("path",{d:`M${x},${y-r*1.3}L${x+r*1.3},${y}L${x},${y+r*1.3}L${x-r*1.3},${y}Z`,fill:fill},g);
+  return el("circle",{cx:x,cy:y,r:r,fill:fill},g);
+}
+function drawGroups(data){
+  const svg=document.getElementById("grpSvg");svg.innerHTML="";
+  const W=520,L=150,R=20,T=24,rowH=data.rows.length>4?52:62;const H=T+rowH*data.rows.length+40;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const x=v=>L+(v-1)/4*(W-L-R);
+  for(let t=1;t<=5;t++){el("line",{x1:x(t),x2:x(t),y1:T-8,y2:H-34,stroke:C.grid},svg);txt(svg,x(t),H-16,t.toFixed(0),{"text-anchor":"middle","font-family":"IBM Plex Mono, monospace",fill:C.muted,"font-size":12});}
+  data.rows.forEach((r,i)=>{
+    const y=T+rowH*i+rowH/2;
+    txt(svg,L-12,y+4,r.k,{"text-anchor":"end","font-size":13});
+    const vs=r.v;const mn=Math.min(...vs),mx=Math.max(...vs);
+    if(vs.length>1)el("line",{x1:x(mn),x2:x(mx),y1:y,y2:y,stroke:C.line,"stroke-width":3},svg);
+    else el("line",{x1:x(1),x2:x(vs[0]),y1:y,y2:y,stroke:C.line,"stroke-width":2},svg);
+    vs.forEach((v,j)=>{
+      const gdef=data.groups[j];const m=marker(svg,gdef.s,x(v),y,6.5,gdef.c);
+      const tt=el("title",{},m);tt.textContent=`${gdef.k}｜${r.k}：${v.toFixed(2)}`;
+      const above=(j%2===0);
+      txt(svg,x(v),above?y-12:y+21,v.toFixed(2),{"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":11.5,fill:gdef.c});
+    });
+  });
+  const lg=document.getElementById("grpLegend");lg.innerHTML="";
+  data.groups.forEach(g=>{const s=document.createElement("span");s.innerHTML=`<i style="background:${g.c};border-radius:${g.s==="circle"?"50%":"1px"};${g.s==="diamond"?"transform:rotate(45deg);":""}"></i>${g.k}`;lg.appendChild(s);});
+  document.getElementById("grpNote").textContent=data.note;
+}
+const grpBtns=[...document.querySelectorAll("[data-grp]")];
+grpBtns.forEach(b=>b.addEventListener("click",()=>{pressGroup(grpBtns,b);drawGroups(b.dataset.grp==="lang"?LANG:ROLE);}));
+drawGroups(LANG);
+(function fixGrid(){const g=document.getElementById("groupsGrid");const mq=window.matchMedia("(max-width:900px)");const f=()=>{g.style.gridTemplateColumns=mq.matches?"1fr":"minmax(0,1.2fr) minmax(0,1fr)";};mq.addEventListener("change",f);f();})();
+
+/* ---------- IPA ---------- */
+const CUT_I=4.66875,CUT_P=4.63125;
+const DIMS={lang:[1,2,3],cult:[4,5,6],ops:[7,8],eff:[9,10]};
+const DIMNAME={lang:"語言轉換支持",cult:"文化中介功能",ops:"現場運作條件",eff:"感知理解與效用"};
+const ITEMS=[
+ {id:1,name:"內容正確／傳達",In:16,I:77/16,Pn:16,P:74/16,mark:"†",dim:"lang",desc:"I 問「正確傳達」，P 問「清楚傳達」；兩者題意不對等，差距不能視為客觀準確度差距。",read:"重要性十題最高（4.81）。表現 4.625 僅低於切點 0.00625，歸入優先改善但屬邊界項目。"},
+ {id:2,name:"專業詞彙",In:16,I:76/16,Pn:16,P:72/16,mark:"",dim:"lang",desc:"評 AI 對專業詞彙的處理。",read:"I－P＝0.25，落差僅次於日語自然；與 LLM 翻譯研究指出的術語弱點一致（Yan et al., 2024）。"},
+ {id:3,name:"日語自然",In:16,I:75/16,Pn:16,P:69/16,mark:"",dim:"lang",desc:"評日語輸出是否自然易懂；核心母語程度組最適合評估此項。",read:"表現十題最低（4.31），I－P 正向落差最大（0.38），是最明確的改善項目。"},
+ {id:4,name:"文化概念",In:16,I:76/16,Pn:16,P:75/16,mark:"",dim:"cult",desc:"文化、信仰、習俗等概念的傳達。",read:"位於保持優勢象限（I－P＝0.06）。屬感知評價，不代表文化意義已被完整保留。"},
+ {id:5,name:"文史脈絡／深度",In:16,I:75/16,Pn:16,P:75/16,mark:"",dim:"cult",desc:"歷史背景與地方意涵的傳達。",read:"重要性與表現相等（4.69），位於保持優勢象限。"},
+ {id:6,name:"語氣情感",In:15,I:65/15,Pn:16,P:72/16,mark:"",dim:"cult",desc:"情感、幽默及強調的傳達。",read:"重要性十題最低（4.33），表現高於期待（I－P＝−0.17）。開放式意見另指出 AI 難以呈現幽默與表情，屬下一層課題。"},
+ {id:7,name:"即時流暢",In:15,I:69/15,Pn:16,P:74/16,mark:"†",dim:"ops",desc:"評回應與節奏，不是技術延遲的直接量測。",read:"表現 4.625 僅低於切點 0.00625，屬邊界項目。"},
+ {id:8,name:"語音辨識",In:15,I:70/15,Pn:16,P:74/16,mark:"†‡",dim:"ops",desc:"評語音辨識的感受，不是辨識率的直接量測。",read:"重要性與表現都僅略低於切點，屬雙重邊界項目，不宜據此認定為低重要。狛犬事件顯示專名辨識仍是現場風險。"},
+ {id:9,name:"理解效果",In:15,I:71/15,Pn:16,P:78/16,mark:"",dim:"eff",desc:"評對景點解說及意義的理解；不是學習前後測。",read:"表現 4.88，與題 10 並列十題最高，位於保持優勢象限。"},
+ {id:10,name:"降低障礙／效用",In:15,I:70/15,Pn:16,P:78/16,mark:"‡",dim:"eff",desc:"評語言障礙的降低程度。",read:"表現 4.88 並列最高；重要性距切點僅約 −0.00208，故落於「相對高表現」象限，但不據此認定為過度投入。"}
+];
+function quad(it){const hiI=it.I>=CUT_I,hiP=it.P>=CUT_P;if(hiI&&!hiP)return{k:"優先改善",c:C.red};if(hiI&&hiP)return{k:"保持優勢",c:C.indigo};if(!hiI&&hiP)return{k:"相對高表現",c:C.ochre};return{k:"低優先",c:C.gray};}
+function f2(v){const s=(Math.round(v*100)/100).toFixed(2);return s==="-0.00"?"0.00":s;}
+let ipaScale="zoom",ipaFilter="all",ipaSel=3;
+function inFilter(id){return ipaFilter==="all"||DIMS[ipaFilter].includes(id);}
+function drawIPA(){
+  const svg=document.getElementById("ipaSvg");svg.innerHTML="";
+  const W=460,H=430,L=50,R=14,T=16,B=46;const pw=W-L-R,ph=H-T-B;
+  const d=ipaScale==="zoom"?[4.2,5.0]:[1,5];
+  const x=v=>L+(v-d[0])/(d[1]-d[0])*pw, y=v=>T+ph-(v-d[0])/(d[1]-d[0])*ph;
+  // quadrant shading
+  el("rect",{x:L,y:T,width:x(CUT_P)-L,height:y(CUT_I)-T,fill:C.red,"fill-opacity":.05},svg);
+  el("rect",{x:x(CUT_P),y:T,width:L+pw-x(CUT_P),height:y(CUT_I)-T,fill:C.indigo,"fill-opacity":.05},svg);
+  el("rect",{x:x(CUT_P),y:y(CUT_I),width:L+pw-x(CUT_P),height:T+ph-y(CUT_I),fill:C.ochre,"fill-opacity":.05},svg);
+  const ticks=ipaScale==="zoom"?[4.2,4.4,4.6,4.8,5.0]:[1,2,3,4,5];
+  ticks.forEach(t=>{
+    el("line",{x1:x(t),x2:x(t),y1:T,y2:T+ph,stroke:C.grid},svg);
+    el("line",{x1:L,x2:L+pw,y1:y(t),y2:y(t),stroke:C.grid},svg);
+    txt(svg,x(t),T+ph+17,t.toFixed(ipaScale==="zoom"?1:0),{"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":11.5,fill:C.muted});
+    txt(svg,L-8,y(t)+4,t.toFixed(ipaScale==="zoom"?1:0),{"text-anchor":"end","font-family":"IBM Plex Mono, monospace","font-size":11.5,fill:C.muted});
+  });
+  el("rect",{x:L,y:T,width:pw,height:ph,fill:"none",stroke:C.line},svg);
+  el("line",{x1:x(CUT_P),x2:x(CUT_P),y1:T,y2:T+ph,stroke:C.ink,"stroke-dasharray":"4 3","stroke-width":1},svg);
+  el("line",{x1:L,x2:L+pw,y1:y(CUT_I),y2:y(CUT_I),stroke:C.ink,"stroke-dasharray":"4 3","stroke-width":1},svg);
+  txt(svg,L+pw/2,H-6,"感知表現 P →",{"text-anchor":"middle","font-size":12,fill:C.muted});
+  const yl=txt(svg,0,0,"重要性 I →",{"text-anchor":"middle","font-size":12,fill:C.muted});yl.setAttribute("transform",`translate(13 ${T+ph/2}) rotate(-90)`);
+  if(ipaScale==="zoom"){
+    const ql=[["優先改善",L+6,T+15,"start",C.red],["保持優勢",L+pw-6,T+15,"end",C.indigo],["低優先",L+6,T+ph-8,"start",C.gray],["相對高表現",L+pw-6,T+ph-8,"end",C.ochre]];
+    ql.forEach(q=>txt(svg,q[1],q[2],q[0],{"text-anchor":q[3],fill:q[4],"font-size":12,"font-weight":700}));
+    const bx=el("g",{},svg);el("rect",{x:L+pw/2-62,y:T+ph-26,width:124,height:18,rx:2,fill:"#fff",stroke:C.ink,"stroke-width":.8},bx);
+    txt(bx,L+pw/2,T+ph-13,"局部放大 4.2–5.0",{"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":10.5});
+  } else {
+    el("rect",{x:x(4.2),y:y(5),width:x(5)-x(4.2),height:y(4.2)-y(5),fill:"none",stroke:C.red,"stroke-dasharray":"3 2"},svg);
+    txt(svg,x(4.2)-6,y(4.2)+16,"十題全落在此框內（4.2–5.0）",{"text-anchor":"end","font-size":11.5,fill:C.red});
+  }
+  ITEMS.forEach(it=>{
+    const q=quad(it);const on=inFilter(it.id);const cx=x(it.P),cy=y(it.I);
+    const g=el("g",{class:"pt",tabindex:on?0:-1,role:"button","aria-label":`題 ${it.id} ${it.name}，重要性 ${f2(it.I)}，表現 ${f2(it.P)}，${q.k}`,opacity:on?1:.15,style:"cursor:pointer"},svg);
+    const t=el("title",{},g);t.textContent=`${it.id}. ${it.name}　I ${f2(it.I)}／P ${f2(it.P)}　${q.k}`;
+    if(ipaScale==="zoom"){
+      if(it.mark)el("circle",{cx:cx,cy:cy,r:15,fill:"none",stroke:C.ink,"stroke-dasharray":"2.5 2","stroke-width":1.1},g);
+      if(it.id===ipaSel)el("circle",{cx:cx,cy:cy,r:18,fill:"none",stroke:q.c,"stroke-width":2},g);
+      el("circle",{cx:cx,cy:cy,r:11.5,fill:q.c},g);
+      txt(g,cx,cy+4.3,String(it.id),{"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":12.5,"font-weight":500,fill:"#fff"});
+    } else {
+      el("circle",{cx:cx,cy:cy,r:it.id===ipaSel?5.5:4,fill:q.c,stroke:"#fff","stroke-width":1},g);
+    }
+    g.addEventListener("click",()=>select(it.id));
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(it.id);}});
+  });
+  document.getElementById("scaleNote").textContent=ipaScale==="zoom"
+    ?"目前為局部放大檢視：兩軸只顯示 4.2–5.0，點與點之間的距離被放大約五倍。相近的落點差距多在 0.1 以內。"
+    :"全尺度檢視：在完整的 1–5 量尺上，十題緊密聚集於右上角，象限間的實際距離極小。";
+}
+function renderTable(){
+  const tb=document.querySelector("#ipaTbl tbody");tb.innerHTML="";
+  ITEMS.forEach(it=>{
+    const q=quad(it);const tr=document.createElement("tr");tr.className="click"+(it.id===ipaSel?" sel":"");tr.tabIndex=0;
+    if(!inFilter(it.id))tr.style.opacity=.35;
+    tr.innerHTML=`<td>${it.id}. ${it.name}</td><td class="n">${it.In}</td><td class="n">${f2(it.I)}</td><td class="n">${it.Pn}</td><td class="n">${f2(it.P)}</td><td class="n">${f2(it.I-it.P)}</td><td style="color:${q.c};white-space:nowrap">${q.k}${it.mark}</td>`;
+    tr.addEventListener("click",()=>select(it.id));
+    tr.addEventListener("keydown",e=>{if(e.key==="Enter"){select(it.id);}});
+    tb.appendChild(tr);
+  });
+}
+function renderDetail(){
+  const it=ITEMS.find(i=>i.id===ipaSel);const q=quad(it);
+  const box=document.getElementById("ipaDetail");box.style.borderLeftColor=q.c;
+  box.innerHTML=`<span class="tag" style="color:${q.c}">${q.k}${it.mark?"・邊界項目":""}</span> <span class="small">${DIMNAME[it.dim]}</span>
+  <h4>第 ${it.id} 題：${it.name}</h4>
+  <div class="vals">I ${f2(it.I)}（n=${it.In}）　P ${f2(it.P)}（n=${it.Pn}）　I－P ${f2(it.I-it.P)}</div>
+  <p><strong>題意：</strong>${it.desc}</p><p><strong>判讀：</strong>${it.read}</p>`;
+}
+function select(id){ipaSel=id;drawIPA();renderTable();renderDetail();}
+const fBtns=[...document.querySelectorAll("#ipaFilter button")];
+fBtns.forEach(b=>b.addEventListener("click",()=>{pressGroup(fBtns,b);ipaFilter=b.dataset.f;if(!inFilter(ipaSel))ipaSel=DIMS[ipaFilter][0];select(ipaSel);}));
+const sBtns=[...document.querySelectorAll("[data-scale]")];
+sBtns.forEach(b=>b.addEventListener("click",()=>{pressGroup(sBtns,b);ipaScale=b.dataset.scale;drawIPA();}));
+select(3);
+
+/* ---------- cycle ---------- */
+const STAGES=[
+ {k:"準備",en:"PREPARE",ev:"D1：設定「中文說完後翻成日文」的任務，安排無線導覽設備。",bd:"可確認任務與設備準備；無資料證實事前已輸入經查核的術語庫。",next:"由已實施的口譯設定，擴充至人工查核的專名知識（見下方術語庫欄位示範）。",w:.5},
+ {k:"口譯",en:"INTERPRET",ev:"D1：中文現地解說經 AI 轉為日語；問卷反映使用體驗。",bd:"屬活動與感知證據，未逐句評分翻譯準確度。",next:"由雙語專業者對現場語料逐句編碼。",w:.5},
+ {k:"監測",en:"MONITOR",ev:"D1：研究者協助日語與文史確認，察覺狛犬輸出異常。",bd:"有事件摘要，無完整監測日誌或檢出率。",next:"建立監測日誌，區分語言監測與知識監測事件。",w:.5},
+ {k:"修正",en:"REPAIR",ev:"D1：改述狛犬概念；遇設備問題暫停並降溫。",bd:"有介入記錄，無對照組或介入成效量測。",next:"比較人工口譯、AI 口譯、AI＋人工監測三種條件。",w:.5},
+ {k:"再利用",en:"REUSE",ev:"D1 記載事後整理；D2、D3 提供雙語稿及口譯學習材料。",bd:"已有材料產物；未驗證下一次導覽的應用成效或知識庫維護。",next:"將材料回饋下一次準備，追蹤術語、跨場次錯誤及使用者理解。",w:.5}
+];
+let cycSel=0;
+function drawCycle(){
+  const svg=document.getElementById("cycSvg");svg.innerHTML="";
+  const defs=el("defs",{},svg);
+  const pat=el("pattern",{id:"hatch",width:5,height:5,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("rect",{width:5,height:5,fill:"#fff"},pat);el("line",{x1:0,y1:0,x2:0,y2:5,stroke:C.red,"stroke-width":2},pat);
+  const mk=el("marker",{id:"arr",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);el("path",{d:"M0,0L10,5L0,10Z",fill:C.ink},mk);
+  const mk2=el("marker",{id:"arr2",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:7,markerHeight:7,orient:"auto-start-reverse"},defs);el("path",{d:"M0,0L10,5L0,10Z",fill:C.red},mk2);
+  const cx=220,cy=215,R=148,bw=112,bh=62;
+  const pos=STAGES.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return{x:cx+R*Math.cos(a),y:cy+R*Math.sin(a),a:a};});
+  // arrows between nodes along circle
+  for(let i=0;i<5;i++){
+    const off=[0.36,0.33,0.47,0.36,0.36][i];const a0=pos[i].a+off,a1=pos[(i+1)%5].a-off;const last=(i===4);
+    const p0={x:cx+R*Math.cos(a0),y:cy+R*Math.sin(a0)},p1={x:cx+R*Math.cos(a1),y:cy+R*Math.sin(a1)};
+    el("path",{d:`M${p0.x},${p0.y}A${R},${R} 0 0 1 ${p1.x},${p1.y}`,fill:"none",stroke:last?C.red:C.ink,"stroke-width":1.4,"stroke-dasharray":last?"5 4":"none","marker-end":last?"url(#arr2)":"url(#arr)"},svg);
+  }
+  const am=(pos[4].a+pos[0].a+2*Math.PI)/2;
+  txt(svg,cx+(R+30)*Math.cos(am)-6,cy+(R+30)*Math.sin(am)+2,"跨場次回饋（待驗證）",{"text-anchor":"end","font-size":11,fill:C.red});
+  txt(svg,cx,cy-6,"人機協作",{"text-anchor":"middle","font-family":"Noto Serif TC, serif","font-size":16,"font-weight":700});
+  txt(svg,cx,cy+15,"跨語言文化學習中介",{"text-anchor":"middle","font-size":12,fill:C.muted});
+  STAGES.forEach((s,i)=>{
+    const p=pos[i];const g=el("g",{class:"cyc-node",tabindex:0,role:"button","aria-label":`階段 ${i+1} ${s.k}`},svg);
+    const x0=p.x-bw/2,y0=p.y-bh/2;
+    el("rect",{class:"box",x:x0,y:y0,width:bw,height:bh,rx:3,fill:i===cycSel?"#1c1b19":"#fff",stroke:C.ink,"stroke-width":i===cycSel?2:1},g);
+    txt(g,p.x,y0+23,`${i+1}. ${s.k}`,{"text-anchor":"middle","font-family":"Noto Serif TC, serif","font-size":15,"font-weight":700,fill:i===cycSel?"#fff":C.ink});
+    txt(g,p.x,y0+37,s.en,{"text-anchor":"middle","font-family":"IBM Plex Mono, monospace","font-size":9.5,fill:i===cycSel?"#cfc8ba":C.muted});
+    const bx=x0+10,by=y0+bh-16,bwid=bw-20,ew=bwid*s.w;
+    el("rect",{x:bx,y:by,width:ew,height:8,fill:C.indigo},g);
+    el("rect",{x:bx+ew,y:by,width:bwid-ew,height:8,fill:"url(#hatch)",stroke:C.red,"stroke-width":.8},g);
+    g.addEventListener("click",()=>{cycSel=i;drawCycle();renderCyc();});
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cycSel=i;drawCycle();renderCyc();}});
+  });
+}
+function renderCyc(){
+  const s=STAGES[cycSel];
+  document.getElementById("cycDetail").innerHTML=`<div class="kicker">階段 ${cycSel+1} / 5</div>
+  <h3 style="margin-top:.2em">${s.k}（${s.en.charAt(0)+s.en.slice(1).toLowerCase()}）</h3>
+  <div class="evid">${s.ev}</div>
+  <div class="bound" style="margin-top:10px">${s.bd}</div>
+  <p style="font-size:.92rem;margin-top:12px"><strong>下一步：</strong>${s.next}</p>
+  <p class="note">節點下方色條表示每個階段都同時有「已有紀錄」與「待驗證」兩種證據狀態；色條等分，不代表量化比例。</p>`;
+}
+drawCycle();renderCyc();
+})();
+</script>
+</body>
+</html>
