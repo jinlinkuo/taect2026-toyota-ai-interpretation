@@ -9,6 +9,12 @@
 <meta property="og:title" content="當 AI 進入文化導覽現場：豐田村中日雙語導覽個案">
 <meta property="og:description" content="生成式 AI、人機協作與失效修正——TAECT 2026 研討會論文網頁版">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://jinlinkuo.github.io/taect2026-toyota-ai-interpretation/">
+<meta property="og:image" content="https://jinlinkuo.github.io/taect2026-toyota-ai-interpretation/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="674">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/cover.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -38,8 +44,8 @@ p{margin:.7em 0}
 small,.small{font-size:.86rem;color:var(--muted)}
 
 /* header */
-header.hero{border-bottom:1px solid var(--line);padding:64px 0 40px;background:linear-gradient(180deg,#efeadf 0%,var(--bg) 100%)}
-.hero h1{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:900;letter-spacing:.02em;margin:.25em 0 .2em}
+header.hero{border-bottom:1px solid var(--line);padding:36px 0 40px;background:linear-gradient(180deg,#efeadf 0%,var(--bg) 100%)}
+.hero h1{font-size:clamp(1.8rem,3.8vw,2.7rem);font-weight:900;letter-spacing:.02em;margin:.25em 0 .2em}
 .hero .sub{font-family:var(--serif);font-size:clamp(1.05rem,2vw,1.35rem);color:var(--ink2);font-weight:500}
 .hero .en{font-size:.95rem;color:var(--muted);margin-top:.6em;font-style:italic;max-width:860px;line-height:1.6}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
@@ -47,6 +53,34 @@ header.hero{border-bottom:1px solid var(--line);padding:64px 0 40px;background:l
 .meta span{display:block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
 .notice{margin-top:26px;font-size:.86rem;color:var(--muted);border-left:3px solid var(--ochre);padding:6px 14px;background:rgba(255,255,255,.45);line-height:1.7}
 
+/* cover */
+.cover{margin:0 0 34px}
+.cover .frame{display:block;width:100%;padding:0;border:0;background:#e9e2d2;border-radius:6px;overflow:hidden;cursor:zoom-in;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(60,40,20,.45);position:relative}
+.cover img{display:block;width:100%;height:auto;aspect-ratio:1614/907}
+.cover .frame .hint{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:.72rem;background:rgba(28,27,25,.78);color:#fff;padding:4px 10px;border-radius:999px;opacity:.9}
+.cover figcaption{font-size:.84rem;color:var(--muted);margin-top:10px;line-height:1.6}
+.cover figcaption b{color:var(--ink2);font-weight:500}
+.frame:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+/* lightbox */
+dialog.lb{padding:0;border:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;background:rgba(20,18,15,.94)}
+dialog.lb::backdrop{background:rgba(20,18,15,.94)}
+.lb .scroller{width:100%;height:100%;overflow:auto;display:flex;align-items:flex-start;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+.lb img{display:block;margin:auto;max-width:none;width:min(1614px,100%);height:auto}
+.lb.zoomed img{width:1614px}
+.lb .bar{position:fixed;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+.lb .bar button{font:inherit;font-size:.85rem;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;cursor:pointer}
+/* route */
+.route-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:8px}
+@media (max-width:900px){.route-layout{grid-template-columns:1fr}}
+.route-map{background:#fff;border:1px solid var(--line);border-radius:4px;padding:10px}
+.route-map button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.route-map img{display:block;width:100%;height:auto;border-radius:2px}
+.stops{list-style:none;margin:0;padding:0;position:relative}
+.stops::before{content:"";position:absolute;left:17px;top:22px;bottom:22px;border-left:2px dotted var(--red)}
+.stops li{position:relative;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:center;padding:10px 0}
+.stops .no{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--serif);font-weight:700;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 0 0 4px var(--paper)}
+.stops .nm{font-family:var(--serif);font-weight:700;font-size:1.08rem;line-height:1.4}
+.stops .nm small{display:block;font-family:var(--sans);font-weight:400;font-size:.8rem;color:var(--muted)}
 /* nav */
 nav.toc{position:sticky;top:0;z-index:20;background:rgba(244,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
@@ -189,6 +223,13 @@ footer{padding:40px 0 60px;font-size:.84rem;color:var(--muted);line-height:1.8}
 
 <header class="hero">
   <div class="wrap">
+    <figure class="cover">
+      <button type="button" class="frame" data-lb="assets/cover.webp" aria-label="放大檢視簡報封面與導覽路線圖">
+        <img src="assets/cover.webp" width="1614" height="907" fetchpriority="high" alt="TAECT 2026 報告簡報封面。左半為「花蓮豐田移民村小旅行地圖」，以紅色虛線標示導覽路線：大同戲院、碧蓮寺、鳥居、豐田小學校劍道館、豐田村移民指導所；右半為論文標題，以及導覽者手持麥克風、聽眾戴耳機，經由中文到日本語即時轉換的插畫。">
+        <span class="hint" aria-hidden="true">⤢ 點擊放大</span>
+      </button>
+      <figcaption><b>簡報封面</b>｜左側路線圖為 2026 年 8 月 20 日口譯導覽的實際動線（地圖為示意插畫，非實測比例）。<a href="#route">看導覽路線 ↓</a></figcaption>
+    </figure>
     <div class="kicker"><b>TAECT 2026</b> · 研討會論文網頁版 · 探索性個案研究</div>
     <h1>當 AI 進入文化導覽現場</h1>
     <div class="sub">跨語言文史學習中的生成式 AI、人機協作與失效修正——以豐田村中日雙語導覽為例</div>
@@ -209,6 +250,7 @@ footer{padding:40px 0 60px;font-size:.84rem;color:var(--muted);line-height:1.8}
     <a href="#rq">研究問題</a>
     <a href="#position">研究定位</a>
     <a href="#method">方法與界線</a>
+    <a href="#route">導覽路線</a>
     <a href="#groups">分組評價</a>
     <a href="#ipa">IPA 分析</a>
     <a href="#komainu">狛犬事件</a>
@@ -351,6 +393,27 @@ footer{padding:40px 0 60px;font-size:.84rem;color:var(--muted);line-height:1.8}
         <p style="font-size:.94rem">作者自編中日雙語問卷。<strong>重要性（I）</strong>詢問理想導覽條件（1 非常不重要～5 非常重要）；<strong>表現（P）</strong>詢問對本次經驗的同意程度（1 非常不同意～5 非常同意）。兩部分各 10 題依編號配對，另有雙語理解者加答、整體評價與開放題。</p>
         <div class="bound">第 1 題的 I 問「<b>正確</b>傳達」，P 問「<b>清楚</b>傳達」，兩者題意不對等，故其差距是相關期待與體驗的比較，<b>不能視為客觀準確度差距</b>。</div>
         <p class="small" style="margin-top:12px">內部一致性：重要性 Cronbach's α＝.91（26 份完整作答）、表現 α＝.97（27 份）。僅提供內部一致性資訊，不能取代內容與建構效度驗證。</p>
+      </div>
+    </div>
+
+    <h3 id="route">場域：豐田移民村導覽路線</h3>
+    <p class="narrow" style="font-size:.94rem">導覽約一個半小時，由地方文史工作者以中文現地解說，經手機 ChatGPT 語音功能即時轉為日語，透過無線導覽設備傳送給聽眾；研究者隨行監測日語輸出與文史內容，必要時介入改述。內容涵蓋官營移民村、神社與寺廟變遷、宗教信仰、殖民治理、地方口述記憶、文化資產及戰後政治記憶。</p>
+    <div class="route-layout">
+      <figure class="route-map">
+        <button type="button" data-lb="assets/route-map.webp" aria-label="放大檢視豐田移民村導覽路線圖">
+          <img src="assets/route-map-sm.webp" width="760" height="699" loading="lazy" alt="豐田移民村小旅行地圖。紅色虛線依序連接：1 大同戲院、2 碧蓮寺、3 鳥居、4 豐田小學校劍道館、5 豐田村移民指導所；圖中另標示其他地方景點。">
+        </button>
+        <figcaption class="note" style="margin:8px 4px 2px">取自簡報封面。地圖為示意插畫，街道比例與位置不作實測依據。</figcaption>
+      </figure>
+      <div>
+        <ol class="stops" aria-label="導覽路線">
+          <li><span class="no">1</span><span class="nm">大同戲院</span></li>
+          <li><span class="no">2</span><span class="nm">碧蓮寺<small>舊豐田神社所在</small></span></li>
+          <li><span class="no">3</span><span class="nm">鳥居</span></li>
+          <li><span class="no">4</span><span class="nm">豐田小學校劍道館</span></li>
+          <li><span class="no">5</span><span class="nm">豐田村移民指導所</span></li>
+        </ol>
+        <p class="note">路線上的地點多同時承載日治、戰後與當代的敘事層次，例如寺與神社的轉換、移民村的治理空間與地方口述記憶。這類內容是本研究區分「語言監測」與「知識監測」的現場背景。</p>
       </div>
     </div>
 
@@ -691,6 +754,10 @@ footer{padding:40px 0 60px;font-size:.84rem;color:var(--muted);line-height:1.8}
   </div>
 </footer>
 
+<dialog class="lb" id="lb" aria-label="圖片放大檢視">
+  <div class="bar"><button type="button" id="lbZoom">原尺寸</button><button type="button" id="lbClose">關閉 ✕</button></div>
+  <div class="scroller"><img id="lbImg" alt=""></div>
+</dialog>
 <script>
 (function(){
 "use strict";
@@ -703,6 +770,16 @@ function pressGroup(btns,active){btns.forEach(b=>b.setAttribute("aria-pressed",b
 /* ---------- abstract tabs ---------- */
 const absBtns=[...document.querySelectorAll("[data-abs]")];
 absBtns.forEach(b=>b.addEventListener("click",()=>{pressGroup(absBtns,b);document.querySelectorAll("[data-abs-panel]").forEach(p=>p.hidden=p.dataset.absPanel!==b.dataset.abs);}));
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),lbZoom=document.getElementById("lbZoom");
+document.querySelectorAll("[data-lb]").forEach(b=>b.addEventListener("click",()=>{
+  lbImg.src=b.dataset.lb;lbImg.alt=(b.querySelector("img")||{}).alt||"";lb.classList.remove("zoomed");lbZoom.textContent="原尺寸";
+  if(lb.showModal)lb.showModal();else window.open(b.dataset.lb,"_blank");
+}));
+lbZoom.addEventListener("click",()=>{const z=lb.classList.toggle("zoomed");lbZoom.textContent=z?"符合視窗":"原尺寸";});
+document.getElementById("lbClose").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.classList.contains("scroller"))lb.close();});
 
 /* ---------- nav highlight ---------- */
 const navLinks=[...document.querySelectorAll("nav.toc a")];
